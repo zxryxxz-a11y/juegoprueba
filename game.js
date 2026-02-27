@@ -8,6 +8,7 @@
   const THREE = window.THREE;
   const canvas = document.getElementById("game3d");
   const statusPanel = document.getElementById("status");
+  const winBanner = document.getElementById("winBanner");
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -83,6 +84,7 @@
   const enemies = [];
   const trees = [];
   const structures = [];
+  let gameWon = false;
 
   function spawnTree(x, z) {
     const top = new THREE.Mesh(new THREE.SphereGeometry(2.4, 10, 10), new THREE.MeshStandardMaterial({ color: "#2f7a4f" }));
@@ -261,8 +263,12 @@
         if (Math.random() < 0.45) player.inventory[player.weaponIndex] = e.weapon;
         scene.remove(e.mesh);
         enemies.splice(i, 1);
-        spawnEnemy();
       }
+    }
+
+    if (!gameWon && enemies.length === 0) {
+      gameWon = true;
+      if (winBanner) winBanner.hidden = false;
     }
   }
 
@@ -283,6 +289,7 @@
       `Madera: ${player.wood}`,
       `Arma: ${weapons[active.id].label}`,
       `Rareza: ${active.rarity.name}`,
+      `Enemigos restantes: ${enemies.length}`,
       "",
       "Costes construcción:",
       "Cono 10 · Piso 10 · Pared 12 · Rampa 12",
@@ -320,7 +327,7 @@
 
   function animate() {
     const dt = Math.min(clock.getDelta(), 0.04);
-    if (player.hp > 0) {
+    if (player.hp > 0 && !gameWon) {
       updatePlayer(dt);
       updateEnemies(dt);
       updateBullets(dt);
