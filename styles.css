@@ -1,0 +1,47 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #0f1726;
+}
+
+#game3d {
+  width: 100vw;
+  height: 100vh;
+  display: block;
+}
+
+.hud {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  width: 300px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(8, 13, 24, 0.85);
+  border: 1px solid #31476b;
+  color: #ecf2ff;
+  backdrop-filter: blur(4px);
+}
+
+.hud h1 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+
+.hud p {
+  margin: 0 0 6px;
+  font-size: 0.82rem;
+}
+
+#status {
+  margin-top: 10px;
+  white-space: pre-line;
+  border-top: 1px solid #2e415f;
+  padding-top: 8px;
+  font-size: 0.85rem;
+}
