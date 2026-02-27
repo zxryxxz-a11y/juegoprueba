@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini Fortnite 3D</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="game3d"></canvas>
+    <aside class="hud">
+      <h1>Mini Fortnite 3D</h1>
+      <p>WASD mover · Mouse apuntar · Click disparar · F picar árbol.</p>
+      <p>Armas: 1 Scar · 2 Escopeta de corredera · 3 Glock 22.</p>
+      <p>Construir: Z cono · X piso · C pared · V rampa.</p>
+      <div id="status"></div>
+    </aside>
+
+    <script src="https://unpkg.com/three@0.165.0/build/three.min.js"></script>
+    <script src="game.js" defer></script>
+  </body>
+</html>

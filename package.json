@@ -1,0 +1,41 @@
+{
+  "name": "juegoprueba",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Mini juego estilo Fortnite en 3D para escritorio Windows (Electron)",
+  "main": "main.js",
+  "scripts": {
+    "start:web": "node server.js",
+    "start": "electron .",
+    "start:win": "electron .",
+    "check": "node --check game.js && node --check main.js && node --check server.js",
+    "dist": "electron-builder --win nsis",
+    "dist:win": "electron-builder --win nsis"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "electron": "^31.2.1",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.juegoprueba.desktop",
+    "productName": "MiniFortnite3D",
+    "files": [
+      "index.html",
+      "styles.css",
+      "game.js",
+      "main.js",
+      "README.md",
+      "LICENSE",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": "nsis"
+    }
+  }
+}
